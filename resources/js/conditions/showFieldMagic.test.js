@@ -219,6 +219,25 @@ describe('forwarding to Statamic', () => {
 	});
 });
 
+describe('a contains condition', () => {
+	// A multi-value field (checkboxes, entries) holds an array, and its IDs are numeric in
+	// some stores and numeric strings in others (statamic/cms#15936). The magic must return
+	// what the installed evaluator decides for each shape, so these run the real helpers.js.
+	it.each([
+		['numbers', 'contains 12', [12, 34], true],
+		['numbers', 'contains 99', [12, 34], false],
+		['numeric strings', 'contains 12', ['12', '34'], true],
+		['numeric strings', 'contains 99', ['12', '34'], false],
+	])('evaluates an array of %s against `%s`', (_shape, condition, related, expected) => {
+		const expression = `$showField({"if":{"related":"${condition}"}}, $data, 'related_note')`;
+
+		const { value, error } = evaluateCapturingError(scopedElement({ related }), expression);
+
+		expect(error).toBeNull();
+		expect(value).toBe(expected);
+	});
+});
+
 describe('custom conditions', () => {
 	const CUSTOM = `$showField({"if":{"referrer":"custom isRene"}}, $data, 'referrer_note')`;
 
