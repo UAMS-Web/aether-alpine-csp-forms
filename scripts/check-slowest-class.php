@@ -55,7 +55,7 @@ declare(strict_types=1);
  *
  * EXIT
  *     0  the costliest class is within both its share ceiling and the backstop
- *     1  it is over either one, or the report is missing, unparseable, or carries no
+ *     1  it is over either one, or the report is missing, cannot be parsed, or carries no
  *        durations  -  a band that produced no usable report has not been verified,
  *        and passing it would reinstate the silence this guard exists to remove.
  */
@@ -280,7 +280,8 @@ foreach (array_slice($totals, 0, 5, true) as $class => $seconds) {
 
 fwrite(
     STDERR,
-    "\nparatest distributes by CLASS, so the band cannot finish sooner than its largest "
+    "\n"
+    .'paratest distributes by CLASS, so the band cannot finish sooner than its largest '
     .'one  -  a class this size bounds the whole run while the other workers idle (#1797 '
     .'found one at 1085.3s of a 1306s band). Split the class rather than raising a '
     .'ceiling in scripts/check-slowest-class.php. A share is load-invariant, so a share '
