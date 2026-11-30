@@ -101,7 +101,7 @@ function renderAlpineCspForm(string $js = 'alpine_csp'): string
     foreach ($data['fields'] as $field) {
         $expression = $field['show_field'];
 
-        // Stop when the driver gave no renderable expression, rather than render a blank attribute
+        // Stop when the driver gave no expression to render, rather than render a blank attribute
         if (! $expression instanceof Stringable) {
             throw new RuntimeException('expected a field to carry a show_field expression');
         }

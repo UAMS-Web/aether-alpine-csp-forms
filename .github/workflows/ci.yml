@@ -173,11 +173,33 @@ jobs:
       - run: composer stan
       - run: composer test
 
+  # Not in the chain: cspell over prose and comments, against US English and `project-words.txt`
+  # (the `spell-check` skill). `npm run spell` fails when it checks too few files.
+  spell:
+    name: Spell check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # `@statamic/cms` is a `file:` link into `vendor/statamic/cms`, so `npm ci` needs Composer's
+      # install first.
+      - uses: ./.github/actions/setup
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Pin npm to the engines floor
+        run: npm install -g npm@^11.10.0
+
+      - run: npm ci
+      - run: npm run spell
+
   # The aggregate a ruleset requires; see REQUIRED CHECKS in the header. Keep `needs:` listing the
   # call and every plain job in the file.
   ci:
     name: CI
-    needs: [checks, decision-log, scripts, built-assets, parallel-safe, compatibility]
+    needs: [checks, decision-log, scripts, built-assets, parallel-safe, compatibility, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

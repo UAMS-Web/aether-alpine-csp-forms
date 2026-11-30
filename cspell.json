@@ -14,7 +14,34 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    "overrides": [
+        {
+            // The `Lede` heading in the issue templates the sync delivers (the writing-issues skill's
+            // section name); those files are edited at the source, so the word is admitted for them alone.
+            "filename": ".github/ISSUE_TEMPLATE/**",
+            "words": ["lede"]
+        },
+        {
+            // PHP tokenizer constant names (T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE) and
+            // php-parser node names (NULLSAFE, VARARG) the guard matches by name; they cannot be reworded.
+            "filename": "scripts/check-parallel-safe-tests.php",
+            "words": ["encapsed", "nullsafe", "vararg"]
+        },
+        {
+            // Test data and worked examples: a non-ASCII name (René, whose escaped form is the misread
+            // string Renu00e9 the docs and the driver describe), a UTC+14 time zone (Pacific/Kiritimati),
+            // and the Unicode replacement character (U+FFFD). Each is the input the behavior is about.
+            "filename": [
+                "docs/wiki/Registering-a-custom-condition.md",
+                "docs/wiki/Troubleshooting.md",
+                "resources/js/conditions/showFieldMagic.test.js",
+                "src/JsDrivers/AlpineCsp.php",
+                "src/JsDrivers/AlpinePrecognitionCsp.php",
+                "tests/Integration/*.php"
+            ],
+            "words": ["rené", "renu", "kiritimati", "fffd"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at
