@@ -1,4 +1,4 @@
-Written against v0.3.3.
+Written against v0.4.0.
 
 ## The gate
 
