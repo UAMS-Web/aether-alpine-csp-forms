@@ -1,4 +1,4 @@
-Written against v0.4.0.
+Written against v0.4.1.
 
 You have a field whose condition is `custom <name>`, and you want it to evaluate on a public form. By the end the field shows and hides on the page as it does in the Control Panel.
 
