@@ -1,4 +1,4 @@
-Written against v0.3.3.
+Written against v0.4.0.
 
 The `alpine_csp` driver extends Statamic's stock Alpine driver and changes only what the `@alpinejs/csp` build cannot evaluate. It is registered under the handle `alpine_csp`, selected with the `js` parameter of `form:create`.
 
