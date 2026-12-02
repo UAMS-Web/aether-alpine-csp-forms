@@ -1,4 +1,4 @@
-Written against v0.4.0.
+Written against v0.4.1.
 
 The add-on has no settings. Its configuration file exists so a host can publish and extend it later, and it returns an empty array.
 
