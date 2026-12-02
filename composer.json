@@ -33,7 +33,7 @@
     },
     "extra": {
         "statamic": {
-            "name": "Alpine CSP Forms",
+            "name": "Aether Alpine CSP Forms",
             "description": "A form JS driver that works under a Content Security Policy without unsafe-eval."
         },
         "laravel": {
