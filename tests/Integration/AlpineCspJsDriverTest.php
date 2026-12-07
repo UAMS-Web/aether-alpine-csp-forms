@@ -152,7 +152,7 @@ it('registers the driver under the alpine_csp handle', function (): void {
     // two form entry points hardcode the result — assert it rather than assume.
     expect(AlpineCsp::handle())->toBe('alpine_csp');
 
-    expect(app('statamic.form-js-drivers')->get('alpine_csp'))->toBe(AlpineCsp::class);
+    expect(statamicRegistry('statamic.form-js-drivers')->get('alpine_csp'))->toBe(AlpineCsp::class);
 });
 
 it('emits a scope-local $showField call instead of the Statamic global', function (): void {

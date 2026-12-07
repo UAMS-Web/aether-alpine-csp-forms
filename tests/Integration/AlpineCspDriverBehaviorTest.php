@@ -55,7 +55,7 @@ final class SentinelDateFieldtype extends Date
  */
 function useSentinelDateFieldtype(): void
 {
-    app('statamic.fieldtypes')->put('date', SentinelDateFieldtype::class);
+    statamicRegistry('statamic.fieldtypes')->put('date', SentinelDateFieldtype::class);
 }
 
 /**

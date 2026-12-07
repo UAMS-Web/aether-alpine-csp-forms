@@ -116,11 +116,11 @@ function flashPrecognitionFailure(string $handle, array $input, array $errors): 
 
 it('registers the driver under the alpine_precognition_csp handle', function (): void {
     expect(AlpinePrecognitionCsp::handle())->toBe('alpine_precognition_csp')
-        ->and(app('statamic.form-js-drivers')->get('alpine_precognition_csp'))->toBe(AlpinePrecognitionCsp::class);
+        ->and(statamicRegistry('statamic.form-js-drivers')->get('alpine_precognition_csp'))->toBe(AlpinePrecognitionCsp::class);
 });
 
 it('leaves the stock precognition driver registered', function (): void {
-    expect(app('statamic.form-js-drivers')->get('alpine_precognition'))->toBe(AlpinePrecognition::class);
+    expect(statamicRegistry('statamic.form-js-drivers')->get('alpine_precognition'))->toBe(AlpinePrecognition::class);
 });
 
 it('emits the $showField call and no Statamic global in a field show-field expression', function (): void {
@@ -248,7 +248,7 @@ it('binds a replicator subfield to its bare handle', function (): void {
 });
 
 it('starts a date field holding the now sentinel at today', function (): void {
-    app('statamic.fieldtypes')->put('date', PrecognitionSentinelDateFieldtype::class);
+    statamicRegistry('statamic.fieldtypes')->put('date', PrecognitionSentinelDateFieldtype::class);
     Carbon::setTestNow(Carbon::parse('2026-03-05 12:00:00', 'UTC'));
     config(['statamic.system.display_timezone' => 'UTC']);
 
