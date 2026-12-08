@@ -27,40 +27,6 @@ use Statamic\Fields\Field;
 trait RendersCspExpressions
 {
     /**
-     * `json_encode()` flags for a value embedded in a CSP-build Alpine expression.
-     *
-     * Chosen against the tokenizer's escape table, which handles only `\n`, `\t`,
-     * `\r`, `\\` and the active quote:
-     *
-     *   - `JSON_UNESCAPED_UNICODE` is the load-bearing one — see the
-     *     `AlpineCsp` class docblock. It keeps every non-ASCII character literal.
-     *   - `JSON_UNESCAPED_LINE_TERMINATORS` finishes that job. PHP escapes
-     *     U+2028 / U+2029 as `\u2028` / `\u2029` even under
-     *     `JSON_UNESCAPED_UNICODE`, and those two are reachable from any
-     *     textarea paste.
-     *   - `JSON_UNESCAPED_SLASHES` keeps `/` literal rather than relying on the
-     *     tokenizer's permissive fall-through to un-escape `\/`.
-     *   - `JSON_INVALID_UTF8_SUBSTITUTE` keeps malformed submitted bytes from
-     *     collapsing the whole payload to `false`.
-     *
-     * **Known residue.** No flag combination reaches the C0 controls: PHP emits
-     * `\b` and `\f` for U+0008 / U+000C and `\u00XX` for the rest, and the
-     * tokenizer's `default: value += char` turns those into the literals `b`,
-     * `f` and `u00XX`. `\n`, `\t` and `\r` — the only C0 characters a form
-     * field realistically carries — are handled correctly, so this is a narrow
-     * gap: a value would need an embedded vertical tab, form feed or backspace
-     * to hit it. Closing it needs an upstream tokenizer fix, not an encoder one.
-     */
-    // PCOV never reports a constant initializer as executed, so Pest classes every mutant of this
-    // line as uncovered although the encoding tests run it. Each `|` to `&` mutant was applied by
-    // hand and killed by `AlpineCspJsDriverTest` and `AlpineCspDriverBehaviorTest`.
-    // @pest-mutate-ignore: BitwiseOrToBitwiseAnd
-    private const int JSON_FLAGS = JSON_UNESCAPED_UNICODE
-        | JSON_UNESCAPED_LINE_TERMINATORS
-        | JSON_UNESCAPED_SLASHES
-        | JSON_INVALID_UTF8_SUBSTITUTE;
-
-    /**
      * Matches a replicator subfield handle at any depth: a base name followed by one or more
      * `[index][child]` pairs, so `participants[0][is_minor]` and `outer[0][inner][1][deep]` both
      * match while `participants[0]` and `plain_field` do not.
@@ -247,6 +213,41 @@ trait RendersCspExpressions
     }
 
     /**
+     * `json_encode()` flags for a value embedded in a CSP-build Alpine expression.
+     *
+     * Chosen against the tokenizer's escape table, which handles only `\n`, `\t`,
+     * `\r`, `\\` and the active quote:
+     *
+     *   - `JSON_UNESCAPED_UNICODE` is the load-bearing one — see the
+     *     `AlpineCsp` class docblock. It keeps every non-ASCII character literal.
+     *   - `JSON_UNESCAPED_LINE_TERMINATORS` finishes that job. PHP escapes
+     *     U+2028 / U+2029 as `\u2028` / `\u2029` even under
+     *     `JSON_UNESCAPED_UNICODE`, and those two are reachable from any
+     *     textarea paste.
+     *   - `JSON_UNESCAPED_SLASHES` keeps `/` literal rather than relying on the
+     *     tokenizer's permissive fall-through to un-escape `\/`.
+     *   - `JSON_INVALID_UTF8_SUBSTITUTE` keeps malformed submitted bytes from
+     *     collapsing the whole payload to `false`.
+     *
+     * **Known residue.** No flag combination reaches the C0 controls: PHP emits
+     * `\b` and `\f` for U+0008 / U+000C and `\u00XX` for the rest, and the
+     * tokenizer's `default: value += char` turns those into the literals `b`,
+     * `f` and `u00XX`. `\n`, `\t` and `\r` — the only C0 characters a form
+     * field realistically carries — are handled correctly, so this is a narrow
+     * gap: a value would need an embedded vertical tab, form feed or backspace
+     * to hit it. Closing it needs an upstream tokenizer fix, not an encoder one.
+     *
+     * @return int The flags, combined.
+     */
+    private static function jsonFlags(): int
+    {
+        return JSON_UNESCAPED_UNICODE
+            | JSON_UNESCAPED_LINE_TERMINATORS
+            | JSON_UNESCAPED_SLASHES
+            | JSON_INVALID_UTF8_SUBSTITUTE;
+    }
+
+    /**
      * Encode a value as an HTML-attribute-safe literal for a CSP-build expression.
      *
      * Escapes with `double_encode` ON, which is where this diverges from
@@ -267,7 +268,7 @@ trait RendersCspExpressions
      */
     private function encodeExpressionLiteral(mixed $value): string
     {
-        $json = json_encode($value, self::JSON_FLAGS);
+        $json = json_encode($value, self::jsonFlags());
 
         // Degrade to an empty object rather than an empty attribute, matching
         // how the `x-data` directive itself treats an empty expression.
