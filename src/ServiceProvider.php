@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\Forms\AlpineCsp;
 
+use Illuminate\Contracts\Foundation\Application;
 use Statamic\Providers\AddonServiceProvider;
 use UAMSWeb\Aether\Forms\AlpineCsp\JsDrivers\AlpineCsp;
 use UAMSWeb\Aether\Forms\AlpineCsp\JsDrivers\AlpinePrecognitionCsp;
@@ -27,19 +28,13 @@ class ServiceProvider extends AddonServiceProvider
      * must match `vite.config.js`; the built files are committed under
      * `resources/dist`.
      *
+     * It is set in the constructor rather than as a property initializer, because
+     * PCOV never reports an initializer as executed and mutation testing would
+     * then class every entry as uncovered.
+     *
      * @var array{input: list<string>, publicDirectory: string}
      */
-    // PCOV never reports a property initializer as executed, so Pest classes every mutant of this
-    // array as uncovered although `ViteBuildTest` asserts it. Each removal was applied by hand
-    // and killed by that test.
-    // @pest-mutate-ignore: RemoveArrayItem
-    protected $vite = [
-        'input' => [
-            'resources/js/cp.js',
-            'resources/css/cp.css',
-        ],
-        'publicDirectory' => 'resources/dist',
-    ];
+    protected $vite;
 
     /**
      * The built front-end script, published into the host's `public/vendor/aether-alpine-csp-forms/`
@@ -55,6 +50,25 @@ class ServiceProvider extends AddonServiceProvider
     protected $publishables = [
         __DIR__.'/../resources/dist/frontend' => 'frontend',
     ];
+
+    /**
+     * Create the provider and set its Vite build configuration.
+     *
+     * @param  Application  $app  The application the provider registers into.
+     */
+    public function __construct($app)
+    {
+        parent::__construct($app);
+
+        // Point Vite at the Control Panel entries and their committed build directory
+        $this->vite = [
+            'input' => [
+                'resources/js/cp.js',
+                'resources/css/cp.css',
+            ],
+            'publicDirectory' => 'resources/dist',
+        ];
+    }
 
     /**
      * Boot the add-on once Statamic has booted.
