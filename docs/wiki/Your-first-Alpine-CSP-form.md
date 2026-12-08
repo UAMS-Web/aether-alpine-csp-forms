@@ -1,5 +1,3 @@
-Written against v0.4.1.
-
 By the end, a public form on your site shows a field only when another field has a given value, and it does so under a Content Security Policy that does not allow `'unsafe-eval'`.
 
 Before you start, finish [Installation](Installation.md): the package is required and the script is loaded before Alpine.

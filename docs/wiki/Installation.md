@@ -1,5 +1,3 @@
-Written against v0.4.1.
-
 ## Requirements
 
 PHP 8.4 or later and Statamic 6.35.1 or later. Statamic 6.35.1 is the first release whose field-conditions evaluator works without `'unsafe-eval'`, so an earlier release cannot be used under a strict Content Security Policy. The host loads Alpine itself, using the `@alpinejs/csp` build, and loads Statamic's front-end `helpers.js`, which defines the field-conditions evaluator the magic forwards to.
