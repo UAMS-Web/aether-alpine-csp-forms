@@ -1,5 +1,3 @@
-Written against v0.4.1.
-
 Aether Alpine CSP Forms is developed in the open at [UAMS-Web/aether-alpine-csp-forms](https://github.com/UAMS-Web/aether-alpine-csp-forms). It is released under the MIT license; see [LICENSE](https://github.com/UAMS-Web/aether-alpine-csp-forms/blob/main/LICENSE).
 
 ## Report a problem

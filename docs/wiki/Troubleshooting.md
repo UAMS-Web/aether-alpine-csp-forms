@@ -1,5 +1,3 @@
-Written against v0.4.1.
-
 - [A form renders with no inputs](#a-form-renders-with-no-inputs)
 - [Conditional fields never appear](#conditional-fields-never-appear)
 - [Every conditional field appears](#every-conditional-field-appears)

@@ -1,5 +1,3 @@
-Written against v0.4.1.
-
 You have a field whose condition is `custom <name>`, and you want it to evaluate on a public form. By the end the field shows and hides on the page as it does in the Control Panel.
 
 Before you start, finish [Installation](Installation.md): both scripts are loaded before Alpine.
