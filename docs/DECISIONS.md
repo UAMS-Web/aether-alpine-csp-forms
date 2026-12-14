@@ -10,7 +10,7 @@ See the [`design-decision-forks`](../.claude/rules/design-decision-forks.md) rul
 
 ## How to add an entry
 
-Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
+Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `.claude/skills/decision-log/scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
 
 ```markdown
 ## YYYY-MM-DD: <short decision title> (<#issue or area>)
@@ -65,3 +65,23 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping the copy: the drift above, for a 24,845-byte vendor bundle (8,037 gzipped) a host can load instead. Bundling `helpers.js` into the add-on's script: it would duplicate a file Statamic already publishes and tie the add-on's release to Statamic's. Failing closed when the global is missing: a form with no inputs is the worse outcome on a patient-facing site.
 
 **Companion.** `UAMS-Web/statamic-alpine-csp-forms#18`, `UAMS-Web/uams-statamic#189`.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (UAMS-Web/aether-alpine-csp-forms#178)
+
+**Decision.** Every repository raises its `statamic/cms` floor to `^6.43.2`, so this add-on requires `^6.43.2`. This replaces the `^6.35.1` floor named in the 2026-10-25 entry; the rest of that entry stands.
+
+**Why.** The version in use is on the 6.43 line or later. The older releases the constraint allowed were not in use, and CI tested only the lowest of them.
+
+**Rejected.** Keeping `^6.35.1`: it allows releases that nothing runs on.
+
+**Companion.** `UAMS-Web/aether-alpine-csp-forms#178`.
+
+## 2026-12-14: CI adds no leg for the newest allowed `statamic/cms` (UAMS-Web/aether-alpine-csp-forms#175)
+
+**Decision.** Wait for the move to `^6.44`. No compatibility leg for the newest allowed version is added now, and the constraint keeps its ceiling. After `UAMS-Web/aether-alpine-csp-forms#96` raises the constraint, the locked jobs cover the newer line.
+
+**Why.** `v6.44.0` changes how forms are stored and managed, and the move to it is already a ticket of its own.
+
+**Rejected.** A `compatibility` leg that updates to the newest allowed version in the runner: it tests what a new install gets, and it can turn `CI` red on an upstream release with no change here. Capping the constraint below `6.44` until `#96` lands.
+
+**Companion.** `UAMS-Web/aether-alpine-csp-forms#175`, `#96`.

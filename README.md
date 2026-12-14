@@ -8,7 +8,7 @@ Releases are 0.x pre-releases until 1.0.0: a minor release can carry a breaking 
 
 ## Requirements
 
-PHP 8.4 or later and Statamic 6.35.1 or later. The host loads Alpine itself, using the `@alpinejs/csp` build, and loads Statamic's front-end `helpers.js`, which defines the field-conditions evaluator the magic forwards to. Statamic 6.35.1 is the first release whose evaluator works without `'unsafe-eval'`.
+PHP 8.4 or later and Statamic 6.43.2 or later. The host loads Alpine itself, using the `@alpinejs/csp` build, and loads Statamic's front-end `helpers.js`, which defines the field-conditions evaluator the magic forwards to. Statamic 6.35.1 is the first release whose evaluator works without `'unsafe-eval'`.
 
 ## Installation
 
