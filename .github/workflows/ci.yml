@@ -51,12 +51,16 @@ jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`. This
   # repository is checked on Linux alone. `mutate-paths` is where the changed PHP of a pull request or
   # a push is selected for mutation testing; the scheduled run mutates everything `composer mutate`
-  # covers.
+  # covers. `compatibility-highest` adds the chain's leg that raises `statamic/cms` and its
+  # dependencies to the newest versions the constraint allows, then runs Larastan and Pest, so a
+  # release that breaks the add-on shows up here (the lowest and PHP 8.5 legs are the `compatibility`
+  # job below).
   checks:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.37.0
     with:
       linux-only: true
       mutate-paths: src
+      compatibility-highest: true
 
   # Not in the chain: the decision log has an order a person can break by hand.
   decision-log:
