@@ -1,0 +1,32 @@
+name: Composer audit
+
+# Fails when a locked package has a security advisory that `composer.json` does not ignore, so
+# GitHub's workflow-failure notification is the alert. It runs once a day against the default
+# branch and on demand, and it is not called from `ci.yml` and not a required check: an advisory
+# published after a merge shows up here without a pull request having to touch the lock
+# (UAMS-Web/aether-alpine-csp-forms#202). The pull-request audit stays in the shared chain.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Locked packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      # Reads composer.lock, so it needs no install. Abandoned packages are not advisories.
+      - run: composer audit --locked --abandoned=ignore
