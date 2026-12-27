@@ -56,7 +56,7 @@ jobs:
   # release that breaks the add-on shows up here (the lowest and PHP 8.5 legs are the `compatibility`
   # job below).
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.37.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
       linux-only: true
       mutate-paths: src
